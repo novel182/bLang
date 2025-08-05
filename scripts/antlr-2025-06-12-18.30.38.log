@@ -1,0 +1,62 @@
+2025-06-12 18:30:38:677 grammar LogManager.java:25 before: (COMBINED_GRAMMAR BLang (RULES (RULE prog (BLOCK (ALT stmts))) (RULE stmts (BLOCK (ALT stmt stmts) (ALT EPSILON))) (RULE stmt (BLOCK (ALT ID '=' expr ';') (ALT 'print' '(' expr ')' ';') (ALT 'if' '(' condition ')' '{' stmts '}' 'else' '{' stmts '}') (ALT 'while' '(' condition ')' '{' stmts '}') (ALT expr ';'))) (RULE expr (BLOCK (ALT term) (ALT expr '+' term) (ALT expr '-' term))) (RULE term (BLOCK (ALT term '*' fac) (ALT term '/' fac) (ALT fac))) (RULE fac (BLOCK (ALT '(' expr ')') (ALT identity))) (RULE identity (BLOCK (ALT ID) (ALT INT))) (RULE condition (BLOCK (ALT expr boolOp expr))) (RULE boolOp (BLOCK (ALT '<') (ALT '>') (ALT '==') (ALT 'and') (ALT 'or') (ALT 'not'))) (RULE INT (BLOCK (ALT (+ (BLOCK (ALT [0-9])))))) (RULE ID (BLOCK (ALT [a-zA-Z_] (* (BLOCK (ALT [a-zA-Z_0-9])))))) (RULE WS (BLOCK (LEXER_ALT_ACTION (ALT (+ (BLOCK (ALT [ \t\n\r\f])))) skip)))))
+2025-06-12 18:30:38:687 grammar LogManager.java:25 after: (COMBINED_GRAMMAR BLang (RULES (RULE prog (BLOCK (ALT stmts))) (RULE stmts (BLOCK (ALT stmt stmts) (ALT EPSILON))) (RULE stmt (BLOCK (ALT ID '=' expr ';') (ALT 'print' '(' expr ')' ';') (ALT 'if' '(' condition ')' '{' stmts '}' 'else' '{' stmts '}') (ALT 'while' '(' condition ')' '{' stmts '}') (ALT expr ';'))) (RULE expr (BLOCK (ALT term) (ALT expr '+' term) (ALT expr '-' term))) (RULE term (BLOCK (ALT term '*' fac) (ALT term '/' fac) (ALT fac))) (RULE fac (BLOCK (ALT '(' expr ')') (ALT identity))) (RULE identity (BLOCK (ALT (SET ID INT)))) (RULE condition (BLOCK (ALT expr boolOp expr))) (RULE boolOp (BLOCK (ALT (SET '<' '>' '==' 'and' 'or' 'not')))) (RULE INT (BLOCK (ALT (+ (BLOCK (ALT [0-9])))))) (RULE ID (BLOCK (ALT [a-zA-Z_] (* (BLOCK (ALT [a-zA-Z_0-9])))))) (RULE WS (BLOCK (LEXER_ALT_ACTION (ALT (+ (BLOCK (ALT [ \t\n\r\f])))) skip)))))
+2025-06-12 18:30:38:706 grammar LogManager.java:25 after extract implicit lexer =(COMBINED_GRAMMAR BLang (RULES (RULE prog (BLOCK (ALT stmts))) (RULE stmts (BLOCK (ALT stmt stmts) (ALT EPSILON))) (RULE stmt (BLOCK (ALT ID '=' expr ';') (ALT 'print' '(' expr ')' ';') (ALT 'if' '(' condition ')' '{' stmts '}' 'else' '{' stmts '}') (ALT 'while' '(' condition ')' '{' stmts '}') (ALT expr ';'))) (RULE expr (BLOCK (ALT term) (ALT expr '+' term) (ALT expr '-' term))) (RULE term (BLOCK (ALT term '*' fac) (ALT term '/' fac) (ALT fac))) (RULE fac (BLOCK (ALT '(' expr ')') (ALT identity))) (RULE identity (BLOCK (ALT (SET ID INT)))) (RULE condition (BLOCK (ALT expr boolOp expr))) (RULE boolOp (BLOCK (ALT (SET '<' '>' '==' 'and' 'or' 'not'))))))
+2025-06-12 18:30:38:706 grammar LogManager.java:25 lexer =(LEXER_GRAMMAR BLangLexer (RULES (RULE T__0 (BLOCK (ALT '='))) (RULE T__1 (BLOCK (ALT ';'))) (RULE T__2 (BLOCK (ALT 'print'))) (RULE T__3 (BLOCK (ALT '('))) (RULE T__4 (BLOCK (ALT ')'))) (RULE T__5 (BLOCK (ALT 'if'))) (RULE T__6 (BLOCK (ALT '{'))) (RULE T__7 (BLOCK (ALT '}'))) (RULE T__8 (BLOCK (ALT 'else'))) (RULE T__9 (BLOCK (ALT 'while'))) (RULE T__10 (BLOCK (ALT '+'))) (RULE T__11 (BLOCK (ALT '-'))) (RULE T__12 (BLOCK (ALT '*'))) (RULE T__13 (BLOCK (ALT '/'))) (RULE T__14 (BLOCK (ALT '<'))) (RULE T__15 (BLOCK (ALT '>'))) (RULE T__16 (BLOCK (ALT '=='))) (RULE T__17 (BLOCK (ALT 'and'))) (RULE T__18 (BLOCK (ALT 'or'))) (RULE T__19 (BLOCK (ALT 'not'))) (RULE INT (BLOCK (ALT (+ (BLOCK (ALT [0-9])))))) (RULE ID (BLOCK (ALT [a-zA-Z_] (* (BLOCK (ALT [a-zA-Z_0-9])))))) (RULE WS (BLOCK (LEXER_ALT_ACTION (ALT (+ (BLOCK (ALT [ \t\n\r\f])))) skip)))))
+2025-06-12 18:30:38:884 left-recursion LogManager.java:25 expr
+    :   ( {} term<tokenIndex=97> 
+        )
+        (
+          {precpred(_ctx, 2)}?<p=2> '+'<tokenIndex=103> term<tokenIndex=105>
+                  | {precpred(_ctx, 1)}?<p=1> '-'<tokenIndex=111> term<tokenIndex=113>
+        )*
+    ;
+2025-06-12 18:30:38:887 grammar LogManager.java:25 added: (RULE expr (BLOCK (ALT (BLOCK (ALT {} (term (ELEMENT_OPTIONS (= tokenIndex 97))))) (* (BLOCK (ALT ({precpred(_ctx, 2)}? (ELEMENT_OPTIONS (= p 2))) ('+' (ELEMENT_OPTIONS (= tokenIndex 103))) (term (ELEMENT_OPTIONS (= tokenIndex 105)))) (ALT ({precpred(_ctx, 1)}? (ELEMENT_OPTIONS (= p 1))) ('-' (ELEMENT_OPTIONS (= tokenIndex 111))) (term (ELEMENT_OPTIONS (= tokenIndex 113)))))))))
+2025-06-12 18:30:38:890 left-recursion LogManager.java:25 term
+    :   ( {} fac<tokenIndex=136> 
+        )
+        (
+          {precpred(_ctx, 3)}?<p=3> '*'<tokenIndex=122> fac<tokenIndex=124>
+                  | {precpred(_ctx, 2)}?<p=2> '/'<tokenIndex=130> fac<tokenIndex=132>
+        )*
+    ;
+2025-06-12 18:30:38:891 grammar LogManager.java:25 added: (RULE term (BLOCK (ALT (BLOCK (ALT {} (fac (ELEMENT_OPTIONS (= tokenIndex 136))))) (* (BLOCK (ALT ({precpred(_ctx, 3)}? (ELEMENT_OPTIONS (= p 3))) ('*' (ELEMENT_OPTIONS (= tokenIndex 122))) (fac (ELEMENT_OPTIONS (= tokenIndex 124)))) (ALT ({precpred(_ctx, 2)}? (ELEMENT_OPTIONS (= p 2))) ('/' (ELEMENT_OPTIONS (= tokenIndex 130))) (fac (ELEMENT_OPTIONS (= tokenIndex 132)))))))))
+2025-06-12 18:30:38:893 semantics LogManager.java:25 tokens={EOF=-1, T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, T__9=10, T__10=11, T__11=12, T__12=13, T__13=14, T__14=15, T__15=16, T__16=17, T__17=18, T__18=19, T__19=20, INT=21, ID=22, WS=23}
+2025-06-12 18:30:38:893 semantics LogManager.java:25 strings={'='=1, ';'=2, 'print'=3, '('=4, ')'=5, 'if'=6, '{'=7, '}'=8, 'else'=9, 'while'=10, '+'=11, '-'=12, '*'=13, '/'=14, '<'=15, '>'=16, '=='=17, 'and'=18, 'or'=19, 'not'=20}
+2025-06-12 18:30:38:897 LL1 LogManager.java:25 
+DECISION 0 in rule stmts
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[{3..4, 6, 10, 21..22}, {<EOF>, 8}]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? true
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 1 in rule stmt
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[22, 3, 6, 10, {4, 21..22}]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? false
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 2 in rule expr
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[null, null]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? false
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 3 in rule expr
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[null, {2, 5, 15..20}]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? false
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 4 in rule term
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[null, null]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? false
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 5 in rule term
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[null, null]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? false
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 
+DECISION 6 in rule fac
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 look=[4, {21..22}]
+2025-06-12 18:30:38:900 LL1 LogManager.java:25 LL(1)? true
+2025-06-12 18:30:38:914 action-translator LogManager.java:25 translate 
+2025-06-12 18:30:38:914 action-translator LogManager.java:25 translate precpred(_ctx, 2)
+2025-06-12 18:30:38:915 action-translator LogManager.java:25 translate precpred(_ctx, 1)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 2)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 1)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate 
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 3)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 2)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 3)
+2025-06-12 18:30:38:916 action-translator LogManager.java:25 translate precpred(_ctx, 2)
